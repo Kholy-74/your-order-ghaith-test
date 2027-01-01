@@ -7,34 +7,95 @@
 <meta name="description" content="غَيْث ستور — ملابس إسلامية">
 <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
-<header class="hero">
-  <h1 id="brand-ar">غَيْث ستور</h1>
-  <p class="brand-en" id="brand-en">GHAITH STORE</p>
-  <p class="slogan" id="slogan"></p>
-  <p class="desc" id="store-desc"></p>
+<body class="storefront">
+<div class="topbar">
+  <span>توصيل لأي محافظة</span>
+  <a href="admin.html">دخول صاحب البراند</a>
+</div>
+<header class="site-header">
+  <a class="logo" href="#">
+    <span class="logo-mark">غ</span>
+    <span class="logo-text"><strong id="brand-en">GHAITH STORE</strong><small id="brand-ar">غَيْث ستور</small></span>
+  </a>
+  <div class="header-search">
+    <input id="search" type="search" placeholder="ابحث عن منتجك المفضل...">
+    <button type="button" aria-label="بحث">بحث</button>
+  </div>
+  <div class="header-icons">
+    <a id="whatsapp-link" href="#" target="_blank" rel="noopener" aria-label="واتساب" title="واتساب">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.04 21.79h-.01a9.77 9.77 0 0 1-4.98-1.36l-.36-.21-3.7.97 1-3.61-.24-.37a9.77 9.77 0 1 1 8.29 4.58m0-21.56C5.5.23.16 5.57.16 12.12c0 2.09.55 4.13 1.59 5.93L.06 24l6.09-1.6a11.86 11.86 0 0 0 5.88 1.5h.01c6.54 0 11.88-5.34 11.88-11.89C23.92 5.57 18.58.23 12.04.23"/></svg>
+    </a>
+    <a id="phone-link" href="#" aria-label="اتصال" title="اتصال">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.4 21 3 13.6 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>
+    </a>
+  </div>
 </header>
-<main>
+<nav class="main-nav">
+  <a href="#products-section">وصل حديثًا ★</a>
+  <a href="#products-section">المنتجات</a>
+  <a href="#about-section">عن البراند</a>
+  <a href="#contact-section">تواصل معنا</a>
+</nav>
+<main class="store-main">
+  <section class="hero-banner">
+    <div class="hero-copy">
+      <span class="hero-tag" id="store-desc">ملابس إسلامية</span>
+      <h1 id="slogan">أصالة تُرتدى، وهوية تُعبّر عنك</h1>
+      <a class="btn gold" href="#products-section">تسوق الآن</a>
+    </div>
+    <img src="assets/product-winter-eid-set.jpg" alt="طقم الشتاء وصلاة العيد كامل">
+  </section>
+
+  <div class="section-banner"><h2>جديد غَيْث</h2></div>
   <section id="products-section">
-    <h2>المنتجات</h2>
-    <div class="searchbar"><input id="search" type="search" placeholder="ابحث عن منتج..."></div>
-    <div id="products" class="grid"></div>
+    <div id="products" class="grid products-grid"></div>
     <p id="products-empty" class="empty" hidden>لا توجد منتجات متاحة حاليًا.</p>
   </section>
+
+  <section class="features">
+    <div class="feature"><span>🚚</span><strong>توصيل لأي محافظة</strong><small>طلبك يوصلك لحد باب البيت</small></div>
+    <div class="feature"><span>💬</span><strong>طلب عبر واتساب</strong><small>اطلب قطعتك في رسالة واحدة</small></div>
+    <div class="feature"><span>🧵</span><strong>خامة تقيلة</strong><small>جودة تليق بهويتك</small></div>
+    <div class="feature"><span>🤲</span><strong>هوية أصيلة</strong><small>أصالة تُرتدى كل يوم</small></div>
+  </section>
+
   <section id="about-section" class="panel">
     <h2>عن البراند</h2>
     <p id="about"></p>
   </section>
+
   <section id="contact-section" class="panel">
     <h2>تواصل معنا</h2>
-    <p class="row"><a id="whatsapp-link" class="btn gold" href="#" target="_blank" rel="noopener">اطلب عبر واتساب</a>
-    <a id="phone-link" class="btn ghost" href="#">اتصل بينا</a></p>
     <p id="phone-line"></p>
-    <p id="email-line" hidden>البريد: <a id="email-link" href="#"></a></p>
     <div id="social-line" class="row"></div>
+    <p id="email-line" hidden>البريد: <a id="email-link" href="#"></a></p>
   </section>
 </main>
-<footer><p>جميع الحقوق محفوظة bogy elkholy</p></footer>
+<footer class="site-footer">
+  <div class="footer-cols">
+    <div>
+      <h3>GHAITH STORE</h3>
+      <p>غَيْث ستور — ملابس إسلامية<br>أصالة تُرتدى، وهوية تُعبّر عنك</p>
+    </div>
+    <div>
+      <h3>القائمة</h3>
+      <a href="#products-section">وصل حديثًا</a>
+      <a href="#products-section">المنتجات</a>
+      <a href="#about-section">عن البراند</a>
+      <a href="#contact-section">تواصل معنا</a>
+    </div>
+    <div>
+      <h3>طلب الأوردرات</h3>
+      <p id="footer-phone"></p>
+      <a href="https://iwtsp.com/201115561154" target="_blank" rel="noopener">واتساب</a>
+      <a href="https://kholy-74.github.io/ghaith-store/" target="_blank" rel="noopener">الموقع الرسمي</a>
+    </div>
+  </div>
+  <div class="footer-bottom"><p>جميع الحقوق محفوظة bogy elkholy</p></div>
+</footer>
+<a class="float-wa" href="https://iwtsp.com/201115561154" target="_blank" rel="noopener" aria-label="تواصل واتساب">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.04 21.79h-.01a9.77 9.77 0 0 1-4.98-1.36l-.36-.21-3.7.97 1-3.61-.24-.37a9.77 9.77 0 1 1 8.29 4.58m0-21.56C5.5.23.16 5.57.16 12.12c0 2.09.55 4.13 1.59 5.93L.06 24l6.09-1.6a11.86 11.86 0 0 0 5.88 1.5h.01c6.54 0 11.88-5.34 11.88-11.89C23.92 5.57 18.58.23 12.04.23"/></svg>
+</a>
 <script src="assets/config.js"></script>
 <script src="assets/app.js"></script>
 </body>
