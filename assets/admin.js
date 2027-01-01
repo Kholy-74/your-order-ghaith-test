@@ -127,6 +127,19 @@ $("login-form").addEventListener("submit", async e => {
   try { await login($("email").value.trim(), $("password").value); showAdmin(); }
   catch(err){ msg("login-msg", err.message, false); }
 });
+$("forgot").addEventListener("click", async () => {
+  const email = $("email").value.trim();
+  if(!email){ msg("login-msg", "اكتب بريدك الإلكتروني الأول ثم اضغط نسيت كلمة السر.", false); return; }
+  if(demo){ msg("login-msg", "وضع تجريبي: سجل دخول بأي كلمة سر 4 حروف فأكثر.", true); return; }
+  try {
+    const r = await fetch(cfg.supabaseUrl + "/auth/v1/recover", {
+      method: "POST", headers: headers(false),
+      body: JSON.stringify({email, options: {redirectTo: location.href}})
+    });
+    if(!r.ok) throw new Error("تعذر إرسال رابط الاستعادة. حاول مرة أخرى.");
+    msg("login-msg", "تم إرسال رابط تعيين كلمة سر جديدة إلى بريدك. افتح الرابط من الإيميل.", true);
+  } catch(err){ msg("login-msg", err.message, false); }
+});
 $("logout").addEventListener("click", () => {
   token = ""; sessionStorage.removeItem("yo_token");
   $("admin-section").hidden = true; $("login-section").hidden = false;
