@@ -9,36 +9,37 @@
 <body>
 <header class="hero"><h1>إدارة المتجر</h1><p class="slogan">غَيْث ستور — إضافة وتعديل منتجاتك بحرية</p></header>
 <main>
-  <section id="login-section">
+  <section id="login-section" class="panel">
     <h2>تسجيل الدخول</h2>
     <form id="login-form">
-      <p><label>البريد الإلكتروني<br><input id="email" type="email" required style="width:100%;padding:10px"></label></p>
-      <p><label>كلمة السر<br><input id="password" type="password" required style="width:100%;padding:10px"></label></p>
+      <p><label>البريد الإلكتروني<br><input id="email" type="email" required ></label></p>
+      <p><label>كلمة السر<br><input id="password" type="password" required ></label></p>
       <p><button class="btn" type="submit">دخول</button></p>
-      <p id="login-msg"></p>
+      <p id="login-msg" class="msg"></p>
     </form>
   </section>
-  <section id="setpass-section" hidden>
+  <section id="setpass-section" class="panel" hidden>
     <h2>تعيين كلمة السر</h2>
     <form id="setpass-form">
-      <p><label>كلمة سر جديدة<br><input id="new-password" type="password" required minlength="8" style="width:100%;padding:10px"></label></p>
+      <p><label>كلمة سر جديدة<br><input id="new-password" type="password" required minlength="8" ></label></p>
       <p><button class="btn" type="submit">حفظ كلمة السر والدخول</button></p>
-      <p id="setpass-msg"></p>
+      <p id="setpass-msg" class="msg"></p>
     </form>
   </section>
   <section id="admin-section" hidden>
-    <h2>منتج جديد</h2>
+    <div class="panel"><h2 id="form-title">منتج جديد</h2>
     <form id="product-form">
-      <p><label>اسم المنتج<br><input id="p-name" required maxlength="120" style="width:100%;padding:10px"></label></p>
-      <p><label>السعر بالجنيه (اختياري)<br><input id="p-price" type="number" min="0" step="0.01" style="width:100%;padding:10px"></label></p>
-      <p><label>نص السعر البديل (اختياري)<br><input id="p-price-label" maxlength="60" style="width:100%;padding:10px"></label></p>
-      <p><label>وصف المنتج<br><textarea id="p-desc" required maxlength="2000" rows="5" style="width:100%;padding:10px"></textarea></label></p>
-      <p><label>رابط صورة المنتج (اختياري)<br><input id="p-image" type="url" placeholder="https://..." style="width:100%;padding:10px"></label></p>
+      <p><label>اسم المنتج<br><input id="p-name" required maxlength="120" ></label></p>
+      <p><label>السعر بالجنيه (اختياري)<br><input id="p-price" type="number" min="0" step="0.01" ></label></p>
+      <p><label>نص السعر البديل (اختياري)<br><input id="p-price-label" maxlength="60" ></label></p>
+      <p><label>وصف المنتج<br><textarea id="p-desc" required maxlength="2000" rows="5" ></textarea></label></p>
+      <p><label>رابط صورة المنتج (اختياري)<br><input id="p-image" type="url" placeholder="https://..."></label><img id="img-preview" alt="معاينة صورة المنتج"></p>
       <p><label><input id="p-available" type="checkbox" checked> متاح</label></p>
-      <p><button class="btn" type="submit">إضافة المنتج</button>
-      <button class="btn" type="button" id="logout">تسجيل الخروج</button></p>
-      <p id="admin-msg"></p>
-    </form>
+      <p class="row"><button class="btn" type="submit" id="submit-btn">إضافة المنتج</button>
+      <button class="btn ghost" type="button" id="cancel-edit" hidden>إلغاء التعديل</button>
+      <button class="btn ghost" type="button" id="logout">تسجيل الخروج</button></p>
+      <p id="admin-msg" class="msg"></p>
+    </form></div>
     <h2>منتجاتي</h2>
     <div id="my-products" class="grid"></div>
   </section>
