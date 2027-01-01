@@ -1,0 +1,40 @@
+name: Add product from issue
+on:
+  issues:
+    types: [opened]
+permissions:
+  contents: write
+  issues: write
+jobs:
+  add-product:
+    if: contains(github.event.issue.labels.*.name, 'add-product')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate and add product
+        id: add
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+        run: python3 scripts/validate_and_add.py
+      - name: Commit products.json only
+        if: success()
+        run: |
+          git config user.name "your-order-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/products.json
+          git commit -m "Add product from issue #${{ github.event.issue.number }}"
+          git push
+      - name: Comment and close on success
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue comment ${{ github.event.issue.number }} --body "تمت إضافة المنتج إلى المتجر بنجاح ✅ سيظهر على الموقع بعد دقائق."
+          gh issue close ${{ github.event.issue.number }}
+      - name: Comment on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue comment ${{ github.event.issue.number }} --body "لم تتم إضافة المنتج: البيانات غير صحيحة أو المستخدم غير مصرح له. راجع البيانات وحاول مرة أخرى بنموذج جديد."
