@@ -29,21 +29,30 @@ function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className
   if(!products)products=await loadJSON("data/products.json");
   const grid=document.getElementById("products");
   const list=Array.isArray(products)?products:[];
-  document.getElementById("products-empty").hidden=list.length>0;
-  list.forEach(p=>{
-    const card=el("article","card");
-    if(p.image){const img=document.createElement("img");img.src=p.image;img.alt=p.name||"";img.loading="lazy";card.append(img);}
-    const body=el("div","body");
-    body.append(el("h3",null,p.name||""));
-    const price=p.price!=null?Number(p.price).toLocaleString("ar-EG")+" جنيه":(p.price_label||"السعر عند الطلب");
-    body.append(el("div","price",price));
-    body.append(el("span","badge "+(p.available?"on":"off"),p.available?"متاح":"غير متاح حاليًا"));
-    if(p.description)body.append(el("p",null,p.description));
-    const order=el("a","btn","اطلب عبر واتساب");
-    order.href="https://wa.me/"+store.whatsapp+"?text="+encodeURIComponent("السلام عليكم، عاوز أطلب "+(p.name||"")+" من "+store.brand);
-    order.target="_blank";order.rel="noopener";
-    body.append(order);
-    card.append(body);
-    grid.append(card);
+  function render(items){
+    grid.replaceChildren();
+    document.getElementById("products-empty").hidden=items.length>0;
+    items.forEach(p=>{
+      const card=el("article","card");
+      if(p.image){const img=document.createElement("img");img.src=p.image;img.alt=p.name||"";img.loading="lazy";card.append(img);}
+      const body=el("div","body");
+      body.append(el("h3",null,p.name||""));
+      const price=p.price!=null?Number(p.price).toLocaleString("ar-EG")+" جنيه":(p.price_label||"السعر عند الطلب");
+      body.append(el("div","price",price));
+      body.append(el("span","badge "+(p.available?"on":"off"),p.available?"متاح":"غير متاح حاليًا"));
+      if(p.description)body.append(el("p",null,p.description));
+      const order=el("a","btn gold","اطلب عبر واتساب");
+      order.href="https://wa.me/"+store.whatsapp+"?text="+encodeURIComponent("السلام عليكم، عاوز أطلب "+(p.name||"")+" من "+store.brand);
+      order.target="_blank";order.rel="noopener";
+      body.append(order);
+      card.append(body);
+      grid.append(card);
+    });
+  }
+  render(list);
+  const search=document.getElementById("search");
+  if(search)search.addEventListener("input",()=>{
+    const q=search.value.trim();
+    render(q?list.filter(p=>((p.name||"")+" "+(p.description||"")).includes(q)):list);
   });
 })().catch(e=>{document.getElementById("products-empty").hidden=false;console.error(e);});

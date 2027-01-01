@@ -6,7 +6,7 @@ const cfg = window.STORE_CONFIG || {};
 const demo = !cfg.supabaseUrl || !cfg.supabaseAnonKey;
 let token = sessionStorage.getItem("yo_token") || "";
 const $ = id => document.getElementById(id);
-function msg(id, text){ $(id).textContent = text; }
+function msg(id, text, ok){ const e=$(id); e.textContent=text; e.className="msg "+(ok===true?"ok":ok===false?"err":""); }
 function headers(auth){
   const h = {"apikey": cfg.supabaseAnonKey, "Content-Type": "application/json"};
   if(auth && token) h["Authorization"] = "Bearer " + token;
@@ -45,6 +45,43 @@ async function addProduct(p){
   });
   if(!r.ok) throw new Error("تعذر إضافة المنتج. تحقق من البيانات وصلاحيات حسابك.");
 }
+async function updateProduct(id, p){
+  if(demo){
+    const list = demoProducts().map(x => x.id === id ? {...x, ...p} : x);
+    localStorage.setItem("yo_demo_products", JSON.stringify(list)); return;
+  }
+  const r = await fetch(cfg.supabaseUrl + "/rest/v1/products?id=eq." + encodeURIComponent(id), {
+    method: "PATCH", headers: {...headers(true), "Prefer": "return=representation"},
+    body: JSON.stringify(p)
+  });
+  if(!r.ok) throw new Error("تعذر حفظ التعديل. تحقق من البيانات وصلاحيات حسابك.");
+}
+let editingId = null;
+function startEdit(p){
+  editingId = p.id;
+  $("form-title").textContent = "تعديل منتج";
+  $("submit-btn").textContent = "حفظ التعديل";
+  $("cancel-edit").hidden = false;
+  $("p-name").value = p.name || "";
+  $("p-price").value = p.price != null ? p.price : "";
+  $("p-price-label").value = p.price_label || "";
+  $("p-desc").value = p.description || "";
+  $("p-image").value = p.image || "";
+  $("p-available").checked = !!p.available;
+  updatePreview();
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+function cancelEdit(){
+  editingId = null;
+  $("form-title").textContent = "منتج جديد";
+  $("submit-btn").textContent = "إضافة المنتج";
+  $("cancel-edit").hidden = true;
+  $("product-form").reset(); $("p-available").checked = true; updatePreview();
+}
+function updatePreview(){
+  const img = $("img-preview"); const url = $("p-image").value.trim();
+  if(url){ img.src = url; img.style.display = "block"; } else { img.removeAttribute("src"); img.style.display = "none"; }
+}
 async function deleteProduct(id){
   if(demo){
     localStorage.setItem("yo_demo_products", JSON.stringify(demoProducts().filter(p => p.id !== id))); return;
@@ -66,9 +103,17 @@ async function render(){
     body.append(el("div", "price", p.price != null ? Number(p.price).toLocaleString("ar-EG") + " جنيه" : (p.price_label || "السعر عند الطلب")));
     body.append(el("span", "badge " + (p.available ? "on" : "off"), p.available ? "متاح" : "غير متاح حاليًا"));
     if(p.description) body.append(el("p", null, p.description));
-    const del = el("button", "btn", "حذف");
-    del.onclick = async () => { try { await deleteProduct(p.id); await render(); } catch(e){ msg("admin-msg", e.message); } };
-    body.append(el("p", null, ""), del);
+    const row = el("p", "row", "");
+    const edit = el("button", "btn ghost", "تعديل");
+    edit.onclick = () => startEdit(p);
+    const del = el("button", "btn danger", "حذف");
+    del.onclick = async () => {
+      if(!confirm("متأكد من حذف المنتج؟")) return;
+      try { await deleteProduct(p.id); msg("admin-msg", "تم حذف المنتج.", true); await render(); }
+      catch(e){ msg("admin-msg", e.message, false); }
+    };
+    row.append(edit, del);
+    body.append(row);
     card.append(body); grid.append(card);
   });
 }
@@ -80,7 +125,7 @@ function showAdmin(){
 $("login-form").addEventListener("submit", async e => {
   e.preventDefault();
   try { await login($("email").value.trim(), $("password").value); showAdmin(); }
-  catch(err){ msg("login-msg", err.message); }
+  catch(err){ msg("login-msg", err.message, false); }
 });
 $("logout").addEventListener("click", () => {
   token = ""; sessionStorage.removeItem("yo_token");
@@ -97,11 +142,35 @@ $("product-form").addEventListener("submit", async e => {
     image: $("p-image").value.trim() || null,
     available: $("p-available").checked
   };
+  const btn = $("submit-btn"); btn.disabled = true;
   try {
-    await addProduct(p);
-    e.target.reset(); $("p-available").checked = true;
-    msg("admin-msg", "تمت إضافة المنتج بنجاح ✅");
+    if(editingId){ await updateProduct(editingId, p); msg("admin-msg", "تم حفظ التعديل بنجاح ✅", true); }
+    else { await addProduct(p); msg("admin-msg", "تمت إضافة المنتج بنجاح ✅", true); }
+    cancelEdit();
     await render();
-  } catch(err){ msg("admin-msg", err.message); }
+  } catch(err){ msg("admin-msg", err.message, false); }
+  btn.disabled = false;
 });
-if(token) showAdmin();
+$("cancel-edit").addEventListener("click", cancelEdit);
+$("p-image").addEventListener("input", updatePreview);
+// Invitation / password-recovery link lands here with tokens in the URL hash.
+const hashParams = new URLSearchParams(location.hash.replace(/^#/, ""));
+if(hashParams.get("access_token") && ["invite","recovery","signup"].includes(hashParams.get("type") || "")){
+  token = hashParams.get("access_token");
+  sessionStorage.setItem("yo_token", token);
+  history.replaceState(null, "", location.pathname);
+  $("login-section").hidden = true;
+  $("setpass-section").hidden = false;
+} else if(token) showAdmin();
+$("setpass-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  try {
+    const r = await fetch(cfg.supabaseUrl + "/auth/v1/user", {
+      method: "PUT", headers: headers(true),
+      body: JSON.stringify({password: $("new-password").value})
+    });
+    if(!r.ok) throw new Error("تعذر حفظ كلمة السر. اطلب دعوة جديدة وحاول مرة أخرى.");
+    $("setpass-section").hidden = true;
+    showAdmin();
+  } catch(err){ msg("setpass-msg", err.message, false); }
+});
