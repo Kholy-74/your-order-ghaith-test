@@ -11,10 +11,12 @@ function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className
   document.getElementById("store-desc").textContent=store.description||"";
   document.getElementById("about").textContent=store.about||"";
   const wa=document.getElementById("whatsapp-link");
-  wa.href="https://wa.me/"+store.whatsapp;
+  wa.href=store.whatsapp_link||("https://wa.me/"+store.whatsapp);
   if(store.email){document.getElementById("email-line").hidden=false;const a=document.getElementById("email-link");a.textContent=store.email;a.href="mailto:"+store.email;}
+  if(store.phone){document.getElementById("phone-line").textContent="للتواصل وطلب الأوردرات: "+store.phone;
+    const pl=document.getElementById("phone-link");pl.href="tel:+2"+store.phone;pl.textContent="اتصل بينا "+store.phone;}
   const social=document.getElementById("social-line");
-  Object.entries(store.social||{}).forEach(([name,url])=>{const a=el("a",null,name);a.href=url;a.target="_blank";a.rel="noopener";social.append(a,document.createTextNode("  "));});
+  Object.entries(store.social||{}).forEach(([name,url])=>{const a=el("a","btn ghost",name);a.href=url;a.target="_blank";a.rel="noopener";social.append(a);});
   let products=null;
   const cfg=window.STORE_CONFIG||{};
   if(cfg.supabaseUrl&&cfg.supabaseAnonKey){
