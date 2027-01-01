@@ -45,3 +45,9 @@ form p{margin:0 0 14px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 #img-preview{max-width:220px;border-radius:14px;border:1px solid var(--line);display:none;margin-top:8px}
 @media(max-width:560px){.card img{height:260px}.hero{padding:42px 14px 32px}}
+
+.social-btn{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--green);font-weight:700;font-size:14px;min-width:76px}
+.social-icon{width:58px;height:58px;border-radius:50%;background:var(--green);color:var(--cream);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(20,54,45,.22);transition:transform .16s ease,background .16s ease}
+.social-icon svg{width:28px;height:28px}
+.social-btn:hover .social-icon{transform:translateY(-3px) scale(1.05);background:var(--gold);color:#241d05}
+#social-line{gap:14px;margin-top:16px}
