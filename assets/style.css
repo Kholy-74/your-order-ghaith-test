@@ -51,3 +51,51 @@ form p{margin:0 0 14px}
 .social-icon svg{width:28px;height:28px}
 .social-btn:hover .social-icon{transform:translateY(-3px) scale(1.05);background:var(--gold);color:#241d05}
 #social-line{gap:14px;margin-top:16px}
+
+/* Storefront layout inspired by large Egyptian fashion stores */
+body.storefront{background:#fbfaf7}
+.topbar{background:#eef0ea;color:var(--green);display:flex;justify-content:space-between;gap:12px;padding:7px 4%;font-size:14px;font-weight:700}
+.topbar a{color:var(--green);text-decoration:none}
+.site-header{background:#fff;display:flex;align-items:center;gap:22px;padding:16px 4%;position:sticky;top:0;z-index:20;box-shadow:0 2px 14px rgba(20,54,45,.07)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--green);flex-shrink:0}
+.logo-mark{width:54px;height:54px;border-radius:50%;background:var(--green);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;border:2px solid var(--gold)}
+.logo-text{display:flex;flex-direction:column;line-height:1.25}
+.logo-text strong{letter-spacing:2px;font-size:19px}
+.logo-text small{color:#9a7b14;font-weight:800;font-size:16px}
+.header-search{flex:1;display:flex;gap:10px;max-width:760px;margin:0 auto}
+.header-search input{border-radius:999px;background:#f1f2ee;border:0;padding:13px 20px}
+.header-search button{background:var(--green);color:#fff;border:0;border-radius:999px;padding:0 34px;font-family:inherit;font-weight:800;font-size:16px;cursor:pointer}
+.header-icons{display:flex;gap:16px;flex-shrink:0}
+.header-icons a{color:var(--green);width:30px;height:30px;display:block}
+.header-icons svg{width:100%;height:100%}
+.main-nav{background:#f1f2ee;display:flex;gap:34px;padding:13px 4%;overflow-x:auto;white-space:nowrap}
+.main-nav a{color:var(--green);text-decoration:none;font-weight:900;font-size:19px}
+.main-nav a:hover{color:#9a7b14}
+.store-main{max-width:none;padding:18px 3% 48px}
+.hero-banner{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;background:radial-gradient(900px 420px at 85% 0,var(--green2),var(--green));border-radius:22px;overflow:hidden;color:var(--cream);margin-bottom:26px;min-height:380px}
+.hero-copy{padding:44px}
+.hero-tag{display:inline-block;background:var(--gold);color:#241d05;font-weight:900;border-radius:999px;padding:4px 16px}
+.hero-copy h1{font-size:clamp(34px,5.4vw,62px);line-height:1.25;margin:18px 0 24px}
+.hero-banner img{width:100%;height:100%;max-height:480px;object-fit:cover;display:block}
+.section-banner{background:var(--green);border-radius:18px;text-align:center;padding:26px 16px;margin:8px 0 24px}
+.section-banner h2{color:#fff;border:0;margin:0;font-size:clamp(30px,4.5vw,48px);font-weight:900}
+.products-grid{grid-template-columns:repeat(4,1fr)}
+.products-grid .card{text-align:center}
+.products-grid .card img{aspect-ratio:3/4;height:auto}
+.products-grid .card .body{align-items:center}
+.products-grid .badge{align-self:center}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:34px 0}
+.feature{background:#f1f2ee;border-radius:18px;padding:24px 14px;text-align:center;display:flex;flex-direction:column;gap:4px}
+.feature span{font-size:34px}
+.feature strong{color:var(--green);font-size:18px}
+.feature small{color:var(--muted)}
+.site-footer{background:var(--green);color:#e9e2cf;padding:44px 4% 0}
+.footer-cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px;max-width:1100px;margin:0 auto}
+.footer-cols h3{color:#fff;margin:0 0 12px}
+.footer-cols a{display:block;color:#e9e2cf;text-decoration:none;margin:7px 0}
+.footer-cols a:hover{color:var(--gold)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.22);text-align:center;padding:16px;margin-top:30px}
+.float-wa{position:fixed;bottom:20px;inset-inline-start:20px;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(0,0,0,.25);z-index:30}
+.float-wa svg{width:32px;height:32px}
+@media(max-width:900px){.products-grid{grid-template-columns:repeat(2,1fr)}.features{grid-template-columns:repeat(2,1fr)}.footer-cols{grid-template-columns:1fr}}
+@media(max-width:640px){.site-header{flex-wrap:wrap}.header-search{order:3;flex-basis:100%}.hero-banner{grid-template-columns:1fr}.hero-copy{padding:28px 22px}.hero-banner img{max-height:340px}.main-nav{gap:22px}.main-nav a{font-size:17px}}
