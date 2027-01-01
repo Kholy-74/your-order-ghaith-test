@@ -99,3 +99,6 @@ body.storefront{background:#fbfaf7}
 .float-wa svg{width:32px;height:32px}
 @media(max-width:900px){.products-grid{grid-template-columns:repeat(2,1fr)}.features{grid-template-columns:repeat(2,1fr)}.footer-cols{grid-template-columns:1fr}}
 @media(max-width:640px){.site-header{flex-wrap:wrap}.header-search{order:3;flex-basis:100%}.hero-banner{grid-template-columns:1fr}.hero-copy{padding:28px 22px}.hero-banner img{max-height:340px}.main-nav{gap:22px}.main-nav a{font-size:17px}}
+
+.attach-btn{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:var(--cream);padding:11px 22px;border-radius:999px;font-weight:800;cursor:pointer;margin-top:6px}
+.attach-btn:hover{background:var(--green2)}

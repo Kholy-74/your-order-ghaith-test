@@ -43,7 +43,7 @@ async function addProduct(p){
     method: "POST", headers: {...headers(true), "Prefer": "return=representation"},
     body: JSON.stringify({...p, store_slug: cfg.storeSlug})
   });
-  if(!r.ok) throw new Error("تعذر إضافة المنتج. تحقق من البيانات وصلاحيات حسابك.");
+  if(!r.ok){ const d=await r.json().catch(()=>({})); throw new Error("تعذر إضافة المنتج. " + (d.message||d.hint||"تحقق من البيانات وصلاحيات حسابك.")); }
 }
 async function updateProduct(id, p){
   if(demo){
@@ -54,7 +54,7 @@ async function updateProduct(id, p){
     method: "PATCH", headers: {...headers(true), "Prefer": "return=representation"},
     body: JSON.stringify(p)
   });
-  if(!r.ok) throw new Error("تعذر حفظ التعديل. تحقق من البيانات وصلاحيات حسابك.");
+  if(!r.ok){ const d=await r.json().catch(()=>({})); throw new Error("تعذر حفظ التعديل. " + (d.message||d.hint||"تحقق من البيانات وصلاحيات حسابك.")); }
 }
 let editingId = null;
 function startEdit(p){
@@ -165,7 +165,29 @@ $("product-form").addEventListener("submit", async e => {
   btn.disabled = false;
 });
 $("cancel-edit").addEventListener("click", cancelEdit);
-$("p-image").addEventListener("input", updatePreview);
+$("p-file").addEventListener("change", async () => {
+  const file = $("p-file").files[0];
+  if(!file) return;
+  if(demo){
+    const reader = new FileReader();
+    reader.onload = () => { $("p-image").value = ""; const img=$("img-preview"); img.src=reader.result; img.style.display="block"; };
+    reader.readAsDataURL(file); return;
+  }
+  msg("admin-msg", "جاري رفع الصورة...");
+  try {
+    const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "");
+    const path = cfg.storeSlug + "/" + Date.now() + "." + (ext || "jpg");
+    const r = await fetch(cfg.supabaseUrl + "/storage/v1/object/product-images/" + path, {
+      method: "POST",
+      headers: {"apikey": cfg.supabaseAnonKey, "Authorization": "Bearer " + token, "Content-Type": file.type || "image/jpeg", "x-upsert": "true"},
+      body: file
+    });
+    if(!r.ok) throw new Error("تعذر رفع الصورة. تحقق من صلاحيات حسابك وحاول مرة أخرى.");
+    $("p-image").value = cfg.supabaseUrl + "/storage/v1/object/public/product-images/" + path;
+    updatePreview();
+    msg("admin-msg", "تم إرفاق الصورة بنجاح ✅", true);
+  } catch(err){ msg("admin-msg", err.message, false); }
+});
 // Invitation / password-recovery link lands here with tokens in the URL hash.
 const hashParams = new URLSearchParams(location.hash.replace(/^#/, ""));
 if(hashParams.get("access_token") && ["invite","recovery","signup"].includes(hashParams.get("type") || "")){
