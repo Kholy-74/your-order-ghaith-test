@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إدارة المتجر | GHAITH STORE</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="hero"><h1>إدارة المتجر</h1><p class="slogan">غَيْث ستور — إضافة وتعديل منتجاتك بحرية</p></header>
+<main>
+  <section id="login-section">
+    <h2>تسجيل الدخول</h2>
+    <form id="login-form">
+      <p><label>البريد الإلكتروني<br><input id="email" type="email" required style="width:100%;padding:10px"></label></p>
+      <p><label>كلمة السر<br><input id="password" type="password" required style="width:100%;padding:10px"></label></p>
+      <p><button class="btn" type="submit">دخول</button></p>
+      <p id="login-msg"></p>
+    </form>
+  </section>
+  <section id="admin-section" hidden>
+    <h2>منتج جديد</h2>
+    <form id="product-form">
+      <p><label>اسم المنتج<br><input id="p-name" required maxlength="120" style="width:100%;padding:10px"></label></p>
+      <p><label>السعر بالجنيه (اختياري)<br><input id="p-price" type="number" min="0" step="0.01" style="width:100%;padding:10px"></label></p>
+      <p><label>نص السعر البديل (اختياري)<br><input id="p-price-label" maxlength="60" style="width:100%;padding:10px"></label></p>
+      <p><label>وصف المنتج<br><textarea id="p-desc" required maxlength="2000" rows="5" style="width:100%;padding:10px"></textarea></label></p>
+      <p><label>رابط صورة المنتج (اختياري)<br><input id="p-image" type="url" placeholder="https://..." style="width:100%;padding:10px"></label></p>
+      <p><label><input id="p-available" type="checkbox" checked> متاح</label></p>
+      <p><button class="btn" type="submit">إضافة المنتج</button>
+      <button class="btn" type="button" id="logout">تسجيل الخروج</button></p>
+      <p id="admin-msg"></p>
+    </form>
+    <h2>منتجاتي</h2>
+    <div id="my-products" class="grid"></div>
+  </section>
+</main>
+<footer><p>جميع الحقوق محفوظة bogy elkholy</p></footer>
+<script src="assets/config.js"></script>
+<script src="assets/admin.js"></script>
+</body>
+</html>
